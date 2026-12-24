@@ -816,8 +816,8 @@ function updatePlayer(dt) {
 
   // Timers
   player.hitFlash = Math.max(0, player.hitFlash - dt * 1.5);
-  palmFire[0] = Math.max(0, palmFire[0] - dt * 9);
-  palmFire[1] = Math.max(0, palmFire[1] - dt * 9);
+  palmFire[0] = Math.max(0, palmFire[0] - dt * 5);
+  palmFire[1] = Math.max(0, palmFire[1] - dt * 5);
   player.invuln = Math.max(0, player.invuln - dt);
 
   // Visual update
