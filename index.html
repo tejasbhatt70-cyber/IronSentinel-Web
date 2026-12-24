@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iron Sentinel — Armored Flight Combat</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <canvas id="fx"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud" class="hidden">
+      <div id="missionBox" class="glass">
+        <div id="missionKicker">MISSION 01</div>
+        <div id="missionName">FIRST FLIGHT</div>
+        <ul id="tasks"></ul>
+      </div>
+
+      <div id="readout" class="glass">
+        <div><b id="altText">0</b><span>ALT m</span></div>
+        <div><b id="spdText">0</b><span>SPD m/s</span></div>
+      </div>
+
+      <div id="bossBar" class="hidden">
+        <div id="bossName">A.I.M. TITAN</div>
+        <div class="bar big"><div id="bossFill"></div></div>
+      </div>
+
+      <div id="status" class="glass">
+        <div class="bar-row">
+          <span class="bar-label">HULL</span>
+          <div class="bar"><div id="hpFill" class="fill hp"></div></div>
+          <span class="bar-num" id="hpText">100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">CORE</span>
+          <div class="bar"><div id="enFill" class="fill en"></div></div>
+          <span class="bar-num" id="enText">100</span>
+        </div>
+        <div id="weapons">
+          <div class="weapon" id="wRep"><i></i><b>REPULSOR</b><span>LMB</span></div>
+          <div class="weapon" id="wMis"><i></i><b>MISSILES</b><span>RMB</span></div>
+          <div class="weapon" id="wBeam"><i></i><b>UNIBEAM</b><span>E</span></div>
+          <div class="weapon" id="wShield"><i></i><b>SHIELD</b><span>X</span></div>
+        </div>
+      </div>
+
+      <div id="hint">Move the mouse to aim and look · click the view to capture the mouse</div>
+    </div>
+
+    <div id="banner" class="hidden">
+      <div id="bannerKicker">MISSION 01</div>
+      <div id="bannerTitle">FIRST FLIGHT</div>
+      <div id="bannerLine"></div>
+      <div id="bannerSub"></div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <div id="loading" class="overlay">
+      <div class="load-box">
+        <div class="logo small">IRON <span>SENTINEL</span></div>
+        <div class="load-bar"><div id="loadFill"></div></div>
+        <div id="loadText">Loading city assets…</div>
+      </div>
+    </div>
+
+    <div id="title" class="overlay hidden">
+      <div class="title-panel">
+        <div class="kicker">OPEN-WORLD ARMORED FLIGHT COMBAT</div>
+        <h1>IRON <span>SENTINEL</span></h1>
+        <p class="lede">Put on the red-and-gold exo-suit. Fly over the city and the open land around it. Break five rogue operations. Stop the A.I.M. Titan.</p>
+        <div class="btns">
+          <button id="btnStart" class="btn primary">START CAMPAIGN</button>
+        </div>
+        <div class="controls">
+          <div><kbd>Mouse</kbd><span>Look and aim</span></div>
+          <div><kbd>W A S D</kbd><span>Move and fly</span></div>
+          <div><kbd>Space</kbd><span>Take off and ascend</span></div>
+          <div><kbd>C</kbd><span>Descend and land</span></div>
+          <div><kbd>Shift</kbd><span>Afterburner boost</span></div>
+          <div><kbd>LMB</kbd><span>Repulsor blasts</span></div>
+          <div><kbd>RMB</kbd><span>Homing micro-missiles</span></div>
+          <div><kbd>E</kbd><span>Hold: Unibeam</span></div>
+          <div><kbd>X</kbd><span>Hold: Deflector shield</span></div>
+          <div><kbd>Tab</kbd><span>Mission log</span></div>
+          <div><kbd>Esc</kbd><span>Pause</span></div>
+        </div>
+        <div class="credit">3D models: free CC0 assets, cleaned in Blender. See <b>public/models/CREDITS.md</b>.</div>
+      </div>
+    </div>
+
+    <div id="panel" class="overlay hidden">
+      <div class="panel-box">
+        <div id="panelKicker"></div>
+        <h2 id="panelTitle"></h2>
+        <p id="panelSub"></p>
+        <div id="panelStats"></div>
+        <div id="panelButtons" class="btns"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
